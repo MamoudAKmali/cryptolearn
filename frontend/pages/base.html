@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة تعليمية تفاعلية لتعلم مفاهيم التشفير وأمن المعلومات">
+    <title>{% block title %}CryptoLearn{% endblock %} | منصة تعلم التشفير</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</head>
+
+<body>
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--gradient-blue); z-index: 1000; width: 0%; transition: width 0.1s;"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="navbar-brand">
+            <span class="material-icons">security</span>
+            CryptoLearn
+        </a>
+        <div class="navbar-links">
+            <button id="theme-toggle" class="btn-icon" aria-label="تبديل المظهر" onclick="toggleTheme()">
+                <span class="material-icons" id="theme-icon">light_mode</span>
+            </button>
+            {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard.dashboard_page') }}">لوحة التحكم</a>
+            <a href="{{ url_for('auth.logout') }}" class="btn-nav-outline">تسجيل الخروج</a>
+            {% else %}
+            <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+            <a href="{{ url_for('auth.register') }}" class="btn-nav-filled">ابدأ الآن</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    {% block footer %}
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-brand">CryptoLearn</div>
+                <p>مستقبلك في الأمن السيبراني يبدأ من هنا.<br>تعلم، تدرب، واحترف.</p>
+            </div>
+            <div class="footer-col">
+                <h4>الروابط</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">الرئيسية</a></li>
+                    <li><a href="{{ url_for('auth.login') }}">الدروس</a></li>
+                    <li><a href="{{ url_for('auth.login') }}">المختبرات</a></li>
+                    <li><a href="{{ url_for('auth.login') }}">المجتمع</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الخدمة</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>النشرة الإخبارية</h4>
+                <p>اشترك للحصول على آخر التحديثات في عالم التشفير.</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                    <button>إرسال</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © CryptoLearn 2024. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const scrollProgress = document.getElementById('scroll-progress');
+            if (scrollProgress) scrollProgress.style.width = scrolled + "%";
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

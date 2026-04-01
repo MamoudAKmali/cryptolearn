@@ -1,0 +1,484 @@
+{% extends 'base.html' %}
+{% block title %}الرئيسية{% endblock %}
+
+{% block content %}
+
+<!-- ===== PARTICLES CANVAS ===== -->
+<canvas id="particles-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.4;"></canvas>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero-v2">
+    <div class="hero-v2-inner">
+        <div class="hero-v2-text">
+            <div class="hero-v2-badge">
+                <span class="badge-dot"></span>
+                منصة تعليمية تفاعلية للأمن السيبراني
+            </div>
+            <h1 class="hero-v2-title">
+                تعلم <span class="hero-gradient-text">التشفير</span><br>
+                واحمِ <span class="hero-gradient-text-2">عالمك الرقمي</span>
+            </h1>
+            <p class="hero-v2-desc">
+                منصة تعليمية عربية متكاملة تقدم محاكاة حقيقية لخوارزميات التشفير، هجمات القوة الغاشمة، التوقيع الرقمي، وأكثر — كل ذلك في بيئة تجريبية آمنة.
+            </p>
+            <div class="hero-v2-buttons">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-glow">
+                    <span class="material-icons">rocket_launch</span>
+                    ابدأ رحلتك مجاناً
+                </a>
+                <a href="#how-it-works" class="btn btn-outline">
+                    <span class="material-icons">play_circle</span>
+                    كيف تعمل المنصة؟
+                </a>
+            </div>
+            <div class="hero-v2-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="5">0</span>
+                    <span class="hero-stat-label">أدوات تعليمية</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="256">0</span>
+                    <span class="hero-stat-label">بت تشفير AES</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num" data-target="100">0</span>
+                    <span class="hero-stat-label" style="display:flex;align-items:center;gap:2px;">% تعلم عملي</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-v2-visual">
+            <div class="hero-img-container">
+                <div class="hero-img-glow"></div>
+                <img src="{{ url_for('static', filename='img/hero.png') }}" alt="CryptoLearn Platform" class="hero-main-img">
+                <!-- Floating Cards -->
+                <div class="float-card float-card-1">
+                    <span class="material-icons" style="color:var(--accent-green);font-size:18px;">verified_user</span>
+                    <div>
+                        <div style="font-weight:700;font-size:0.85rem;">بيئة آمنة 100%</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">تشفير حقيقي</div>
+                    </div>
+                </div>
+                <div class="float-card float-card-2">
+                    <span class="material-icons" style="color:var(--accent-cyan);font-size:18px;">psychology</span>
+                    <div>
+                        <div style="font-weight:700;font-size:0.85rem;">تعلم تفاعلي</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">بالممارسة العملية</div>
+                    </div>
+                </div>
+                <div class="float-card float-card-3">
+                    <span class="material-icons" style="color:var(--accent-purple);font-size:18px;">shield</span>
+                    <div>
+                        <div style="font-weight:700;font-size:0.85rem;">AES-256 · RSA</div>
+                        <div style="font-size:0.75rem;color:var(--text-muted);">خوارزميات حقيقية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SOCIAL PROOF TICKER ===== -->
+<div class="ticker-wrapper">
+    <div class="ticker-track">
+        <span>🔐 AES-256-CBC التشفير المتماثل</span>
+        <span>🔑 RSA-2048 التشفير غير المتماثل</span>
+        <span>🔢 SHA-256 · SHA-512 · MD5 خوارزميات الهاش</span>
+        <span>✍️ التوقيع الرقمي RSA + SHA</span>
+        <span>⚡ محاكاة هجوم Brute Force</span>
+        <span>🖼️ تشفير الصور والفيديو AES</span>
+        <span>📚 منصة تعليمية عربية متكاملة</span>
+        <span>🔐 AES-256-CBC التشفير المتماثل</span>
+        <span>🔑 RSA-2048 التشفير غير المتماثل</span>
+        <span>🔢 SHA-256 · SHA-512 · MD5 خوارزميات الهاش</span>
+        <span>✍️ التوقيع الرقمي RSA + SHA</span>
+        <span>⚡ محاكاة هجوم Brute Force</span>
+    </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="how-section">
+    <div class="section-header">
+        <div class="section-badge">
+            <span class="material-icons" style="font-size:16px;">auto_stories</span>
+            منهجيتنا التعليمية
+        </div>
+        <h2>كيف تعمل المنصة؟</h2>
+        <p>ثلاث خطوات بسيطة لتصبح خبيراً في أمن المعلومات</p>
+    </div>
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon" style="background: rgba(59,130,246,0.1);">
+                <span class="material-icons" style="color:var(--accent-blue);">account_circle</span>
+            </div>
+            <h3>سجّل حساباً مجانياً</h3>
+            <p>أنشئ حسابك خلال ثوانٍ وابدأ فور التسجيل — لا بطاقة ائتمان، لا شروط مخفية.</p>
+            <div class="step-connector"></div>
+        </div>
+        <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon" style="background: rgba(139,92,246,0.1);">
+                <span class="material-icons" style="color:var(--accent-purple);">explore</span>
+            </div>
+            <h3>اختر أداة تعليمية</h3>
+            <p>من التشفير للهاش والتوقيع الرقمي ومحاكاة الهجمات — اختر ما يناسب مستواك واهتمامك.</p>
+            <div class="step-connector"></div>
+        </div>
+        <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon" style="background: rgba(34,197,94,0.1);">
+                <span class="material-icons" style="color:var(--accent-green);">emoji_events</span>
+            </div>
+            <h3>تعلم بالتجربة والممارسة</h3>
+            <p>نفّذ العمليات، شاهد النتائج الحقيقية، وافهم كيف تبني أنظمة آمنة من الداخل.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== TOOLS SECTION ===== -->
+<section class="tools-v2-section" style="background-image: url('{{ url_for('static', filename='img/tools_bg.png') }}');">
+    <div class="section-header" style="position:relative;z-index:2;">
+        <div class="section-badge" style="background:rgba(255,255,255,0.1);color:white;">
+            <span class="material-icons" style="font-size:16px;">build</span>
+            أدوات التعليم التفاعلي
+        </div>
+        <h2 style="color:white;">المختبرات التعليمية</h2>
+        <p style="color:rgba(255,255,255,0.7);">خمسة مختبرات رقمية متكاملة لاستكشاف عالم التشفير بعمق</p>
+    </div>
+
+    <div class="tools-v2-grid">
+        <a href="{{ url_for('auth.login') }}" class="tool-v2-card tool-v2-featured">
+            <div class="tool-v2-icon" style="background: linear-gradient(135deg,#3b82f6,#2563eb);">
+                <span class="material-icons">enhanced_encryption</span>
+            </div>
+            <div class="tool-v2-badge">الأكثر استخداماً</div>
+            <h3>التشفير وفك التشفير</h3>
+            <p>اكتشف كيف تحوّل AES-256 النصوص الاعتيادية إلى شفرات محكمة لا يمكن كسرها. تعلم الفرق بين التشفير المتماثل وغيره.</p>
+            <div class="tool-v2-tags">
+                <span>AES-256</span><span>CBC Mode</span><span>Symmetric</span>
+            </div>
+            <div class="tool-v2-footer">
+                <span>ابدأ التعلم</span>
+                <span class="material-icons">arrow_back</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="tool-v2-card">
+            <div class="tool-v2-icon" style="background: linear-gradient(135deg,#22c55e,#16a34a);">
+                <span class="material-icons">fingerprint</span>
+            </div>
+            <h3>خوارزميات الهاش</h3>
+            <p>تعرّف على البصمة الرقمية للبيانات وكيف تضمن سلامة الملفات من أي تلاعب أو تزوير.</p>
+            <div class="tool-v2-tags">
+                <span>SHA-256</span><span>MD5</span><span>Hash</span>
+            </div>
+            <div class="tool-v2-footer">
+                <span>ابدأ التعلم</span>
+                <span class="material-icons">arrow_back</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="tool-v2-card">
+            <div class="tool-v2-icon" style="background: linear-gradient(135deg,#8b5cf6,#7c3aed);">
+                <span class="material-icons">draw</span>
+            </div>
+            <h3>التوقيع الرقمي</h3>
+            <p>تعلم كيف يتم التحقق من هوية المرسل وضمان عدم التلاعب برسالته باستخدام RSA.</p>
+            <div class="tool-v2-tags">
+                <span>RSA-2048</span><span>PKI</span><span>Verify</span>
+            </div>
+            <div class="tool-v2-footer">
+                <span>ابدأ التعلم</span>
+                <span class="material-icons">arrow_back</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="tool-v2-card tool-v2-danger">
+            <div class="tool-v2-icon" style="background: linear-gradient(135deg,#ef4444,#dc2626);">
+                <span class="material-icons">terminal</span>
+            </div>
+            <div class="tool-v2-badge danger">بيئة تجريبية آمنة</div>
+            <h3>محاكاة الهجمات</h3>
+            <p>جرّب هجوم القوة الغاشمة بنفسك وافهم لماذا تعتبر كلمات المرور الضعيفة ثغرة كبرى.</p>
+            <div class="tool-v2-tags">
+                <span>Brute Force</span><span>Simulation</span>
+            </div>
+            <div class="tool-v2-footer">
+                <span>جرّب الهجوم</span>
+                <span class="material-icons">arrow_back</span>
+            </div>
+        </a>
+
+        <a href="{{ url_for('auth.login') }}" class="tool-v2-card">
+            <div class="tool-v2-icon" style="background: linear-gradient(135deg,#06b6d4,#0891b2);">
+                <span class="material-icons">photo_library</span>
+            </div>
+            <h3>تشفير الملفات</h3>
+            <p>شفّر صورك ومقاطع الفيديو الخاصة باستخدام AES-256 واحمِ ملفاتك الحساسة من الاختراق.</p>
+            <div class="tool-v2-tags">
+                <span>AES-256</span><span>Files</span><span>Images</span>
+            </div>
+            <div class="tool-v2-footer">
+                <span>ابدأ التعلم</span>
+                <span class="material-icons">arrow_back</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- ===== STATS SECTION ===== -->
+<section class="stats-banner-section">
+    <div class="stats-banner-bg" style="background-image: url('{{ url_for('static', filename='img/stats_bg.png') }}');"></div>
+    <div class="stats-banner-content">
+        <div class="section-header" style="position:relative;z-index:2;">
+            <div class="section-badge" style="background:rgba(255,255,255,0.1);color:white;">
+                <span class="material-icons" style="font-size:16px;">bar_chart</span>
+                بالأرقام
+            </div>
+            <h2 style="color:white;">منصة تعليمية بخبرة حقيقية</h2>
+        </div>
+        <div class="stats-banner-grid">
+            <div class="stats-banner-item">
+                <div class="stats-banner-icon" style="color:var(--accent-cyan);">
+                    <span class="material-icons" style="font-size:36px;">lock</span>
+                </div>
+                <div class="stats-banner-num" data-target="256">0</div>
+                <div class="stats-banner-label">بت — قوة تشفير AES</div>
+            </div>
+            <div class="stats-banner-item">
+                <div class="stats-banner-icon" style="color:var(--accent-purple);">
+                    <span class="material-icons" style="font-size:36px;">build</span>
+                </div>
+                <div class="stats-banner-num" data-target="5">0</div>
+                <div class="stats-banner-label">مختبرات تعليمية متكاملة</div>
+            </div>
+            <div class="stats-banner-item">
+                <div class="stats-banner-icon" style="color:var(--accent-green);">
+                    <span class="material-icons" style="font-size:36px;">school</span>
+                </div>
+                <div class="stats-banner-num" data-target="3">0</div>
+                <div class="stats-banner-label">خوارزميات تشفير رئيسية</div>
+            </div>
+            <div class="stats-banner-item">
+                <div class="stats-banner-icon" style="color:var(--accent-orange);">
+                    <span class="material-icons" style="font-size:36px;">speed</span>
+                </div>
+                <div class="stats-banner-num" data-target="100">0</div>
+                <div class="stats-banner-label">% تعلم تطبيقي</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== LIVE DEMO ===== -->
+<section class="live-demo-v2">
+    <div class="live-demo-v2-inner">
+        <div class="live-demo-v2-info">
+            <div class="section-badge">
+                <span class="live-badge-dot"></span>
+                LIVE DEMO
+            </div>
+            <h2>جرّب التشفير <span style="color:var(--accent-cyan);">الآن</span></h2>
+            <p>اكتب أي نص وشاهد كيف تحوّله خوارزمية AES-256 إلى شفرة مستحيلة القراءة في أجزاء من الثانية.</p>
+            
+            <div class="demo-features">
+                <div class="demo-feature-item">
+                    <span class="material-icons" style="color:var(--accent-blue);">bolt</span>
+                    تشفير فوري بأقل من 100ms
+                </div>
+                <div class="demo-feature-item">
+                    <span class="material-icons" style="color:var(--accent-green);">verified</span>
+                    خوارزمية AES-256 الحقيقية
+                </div>
+                <div class="demo-feature-item">
+                    <span class="material-icons" style="color:var(--accent-purple);">science</span>
+                    نتائج علمية حقيقية
+                </div>
+            </div>
+
+            <div class="live-demo-form-v2">
+                <div class="demo-input-wrapper">
+                    <span class="material-icons demo-input-icon">edit</span>
+                    <input type="text" id="demo-input" placeholder="اكتب رسالتك السرية هنا..." maxlength="200">
+                </div>
+                <button class="btn btn-primary btn-glow" onclick="demoEncrypt()" id="demo-btn">
+                    <span class="material-icons">lock</span>
+                    تشفير الرسالة
+                </button>
+            </div>
+        </div>
+
+        <div class="terminal-v2">
+            <div class="terminal-v2-header">
+                <div class="terminal-dots">
+                    <span class="t-dot red"></span>
+                    <span class="t-dot yellow"></span>
+                    <span class="t-dot green"></span>
+                </div>
+                <span class="terminal-title">crypto-engine → AES-256-CBC</span>
+            </div>
+            <div id="terminal-output" class="terminal-v2-body">
+                <div class="terminal-welcome">
+                    <span style="color:var(--accent-cyan);">CryptoLearn</span> <span style="color:#64748b;">v2.0.1</span><br>
+                    <span style="color:#475569;">Ready for encryption. Type your message →</span><br><br>
+                    <span class="terminal-cursor">▋</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+    <div class="cta-bg-glow cta-glow-1"></div>
+    <div class="cta-bg-glow cta-glow-2"></div>
+    <div class="cta-content">
+        <div class="cta-icon">
+            <span class="material-icons" style="font-size:48px;color:white;">rocket_launch</span>
+        </div>
+        <h2>مستعد لتبدأ رحلتك في عالم التشفير؟</h2>
+        <p>انضم الآن وابدأ التعلم التفاعلي مجاناً — لا خبرة سابقة مطلوبة.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:32px;">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-glow" style="font-size:1.05rem;padding:16px 40px;">
+                <span class="material-icons">person_add</span>
+                إنشاء حساب مجاني
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:white;font-size:1.05rem;padding:16px 40px;">
+                <span class="material-icons">login</span>
+                تسجيل الدخول
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Particles
+(function() {
+    const canvas = document.getElementById('particles-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const particles = [];
+    for (let i = 0; i < 50; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 2 + 1,
+            opacity: Math.random() * 0.5 + 0.1
+        });
+    }
+    
+    function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(59,130,246,${p.opacity})`;
+            ctx.fill();
+            
+            particles.slice(i + 1).forEach(q => {
+                const dx = p.x - q.x, dy = p.y - q.y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.strokeStyle = `rgba(59,130,246,${0.15 * (1 - dist/120)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            });
+        });
+        requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+})();
+
+// Counter animation
+function animateCounters() {
+    document.querySelectorAll('[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = Math.ceil(current);
+            if (current >= target) clearInterval(timer);
+        }, 25);
+    });
+}
+
+// Intersection Observer for counters
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCounters(); observer.disconnect(); }});
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-v2-stats');
+if (statsEl) observer.observe(statsEl);
+
+// Demo encrypt
+async function demoEncrypt() {
+    const text = document.getElementById('demo-input').value.trim();
+    const terminal = document.getElementById('terminal-output');
+    const btn = document.getElementById('demo-btn');
+
+    if (!text) {
+        terminal.innerHTML = '<span style="color:#ef4444;">✗ يرجى إدخال نص أولاً</span>';
+        return;
+    }
+
+    btn.innerHTML = '<span class="spinner"></span> جاري التشفير...';
+    btn.disabled = true;
+
+    terminal.innerHTML = `<span style="color:#475569;">$ </span><span style="color:#e2e8f0;">encrypt --algo AES-256-CBC --text "${text}"</span>\n`;
+    terminal.innerHTML += `<span style="color:#f59e0b;">⟳ Initializing cipher engine...</span>\n`;
+
+    await new Promise(r => setTimeout(r, 400));
+    terminal.innerHTML += `<span style="color:#64748b;">→ Generating random IV (128-bit)...</span>\n`;
+    await new Promise(r => setTimeout(r, 300));
+    terminal.innerHTML += `<span style="color:#64748b;">→ Deriving key (SHA-256 → PBKDF2)...</span>\n`;
+    await new Promise(r => setTimeout(r, 400));
+
+    try {
+        const data = await fetch('/encrypt', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text})
+        }).then(r => r.json());
+
+        if (data.error) {
+            terminal.innerHTML += `<span style="color:#ef4444;">✗ Error: ${data.error}</span>`;
+        } else {
+            terminal.innerHTML += `\n<span style="color:#22c55e;">✓ Encryption successful!</span>\n\n`;
+            terminal.innerHTML += `<span style="color:#64748b;">Algorithm: </span><span style="color:#06b6d4;">${data.algorithm}</span>\n`;
+            terminal.innerHTML += `<span style="color:#64748b;">Key Size:  </span><span style="color:#06b6d4;">${data.key_size}</span>\n`;
+            terminal.innerHTML += `<span style="color:#64748b;">Mode:      </span><span style="color:#06b6d4;">${data.mode}</span>\n\n`;
+            terminal.innerHTML += `<span style="color:#64748b;">┌─ Encrypted Output ──────────────────</span>\n`;
+            terminal.innerHTML += `<span style="color:#06b6d4;word-break:break-all;">${data.result}</span>\n`;
+            terminal.innerHTML += `<span style="color:#64748b;">└─────────────────────────────────────</span>`;
+        }
+    } catch(e) {
+        terminal.innerHTML += `<span style="color:#ef4444;">✗ Connection error. Ensure server is running.</span>`;
+    }
+
+    btn.innerHTML = '<span class="material-icons">lock</span> تشفير الرسالة';
+    btn.disabled = false;
+}
+</script>
+{% endblock %}

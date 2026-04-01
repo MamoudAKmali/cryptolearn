@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">{{ username[0] if username else 'م' }}</div>
+            <div class="sidebar-user-info">
+                <h4>{{ username }}</h4>
+                <p>مستخدم نشط</p>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">الرئيسية</div>
+        </div>
+        <a href="{{ url_for('dashboard.dashboard_page') }}" class="sidebar-link active">
+            <span class="material-icons">dashboard</span>
+            لوحة التحكم
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">الأدوات</div>
+        </div>
+        <a href="{{ url_for('encryption.encrypt_page') }}" class="sidebar-link">
+            <span class="material-icons">enhanced_encryption</span>
+            التشفير وفك التشفير
+        </a>
+        <a href="{{ url_for('hashing.hash_page') }}" class="sidebar-link">
+            <span class="material-icons">fingerprint</span>
+            توليد الهاش
+        </a>
+        <a href="{{ url_for('signature.signature_page') }}" class="sidebar-link">
+            <span class="material-icons">draw</span>
+            التوقيع الرقمي
+        </a>
+        <a href="{{ url_for('signature.attack_page') }}" class="sidebar-link">
+            <span class="material-icons">terminal</span>
+            محاكاة الهجمات
+        </a>
+        <a href="{{ url_for('signature.file_encrypt_page') }}" class="sidebar-link">
+            <span class="material-icons">photo_library</span>
+            تشفير الملفات
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">الحساب</div>
+        </div>
+        <a href="#" class="sidebar-link">
+            <span class="material-icons">person</span>
+            الملف الشخصي
+        </a>
+        <a href="{{ url_for('auth.logout') }}" class="sidebar-link" style="color: var(--accent-red);">
+            <span class="material-icons">logout</span>
+            تسجيل الخروج
+        </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <!-- Welcome -->
+        <div class="dashboard-welcome fade-in-up" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.7) 100%), url('{{ url_for('static', filename='img/hero.png') }}') no-repeat left center / cover; border-radius: 20px; padding: 40px; color: white; margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+            <div style="position: relative; z-index: 2;">
+                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 12px; backdrop-filter: blur(10px);">
+                    <span class="material-icons" style="font-size: 18px; color: var(--accent-cyan);">workspace_premium</span>
+                    بيئة التعلم التفاعلية
+                </div>
+                <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; color: white;">مرحباً بك في مركز <span style="color: var(--accent-cyan);">التعليم</span>، {{ username }} <span class="wave">👋</span></h1>
+                <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8); max-width: 600px;">تتبع تقدمك، جرب أدوات التشفير، وتعلم كيفية حماية البيانات الحساسة من خلال محاكاة واقعية لهجمات القوة الغاشمة وتشفير الملفات.</p>
+            </div>
+            <div style="position: absolute; left: -40px; top: -40px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(20px);"></div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card blue fade-in-up stagger-1">
+                <div class="stat-card-header">
+                    <span class="stat-card-label">إجمالي العمليات</span>
+                    <span class="material-icons">analytics</span>
+                </div>
+                <div class="stat-card-value" data-count="{{ stats.total }}">0</div>
+                <div class="stat-card-sub">عملية منذ التسجيل</div>
+            </div>
+
+            <div class="stat-card green fade-in-up stagger-2">
+                <div class="stat-card-header">
+                    <span class="stat-card-label">التشفير</span>
+                    <span class="material-icons">lock</span>
+                </div>
+                <div class="stat-card-value" data-count="{{ stats.encrypt + stats.decrypt }}">0</div>
+                <div class="stat-card-sub">تشفير + فك تشفير</div>
+            </div>
+
+            <div class="stat-card purple fade-in-up stagger-3">
+                <div class="stat-card-header">
+                    <span class="stat-card-label">الهاش والتوقيع</span>
+                    <span class="material-icons">tag</span>
+                </div>
+                <div class="stat-card-value" data-count="{{ stats.hash + stats.sign + stats.verify }}">0</div>
+                <div class="stat-card-sub">هاش + توقيع + تحقق</div>
+            </div>
+
+            <div class="stat-card cyan fade-in-up stagger-4">
+                <div class="stat-card-header">
+                    <span class="stat-card-label">تشفير الملفات</span>
+                    <span class="material-icons">folder_special</span>
+                </div>
+                <div class="stat-card-value" data-count="{{ stats.file_encrypt + stats.file_decrypt }}">0</div>
+                <div class="stat-card-sub">ملف مشفر + مفكوك</div>
+            </div>
+        </div>
+
+        <!-- Quick Tools -->
+        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+            <span class="material-icons" style="color: var(--accent-blue);">bolt</span>
+            أدوات سريعة
+        </h3>
+        <div class="quick-tools-grid">
+            <a href="{{ url_for('encryption.encrypt_page') }}" class="quick-tool-card fade-in-up stagger-1">
+                <div class="quick-tool-icon blue">🔑</div>
+                <h4>التشفير وفك التشفير</h4>
+                <p>AES-256-CBC</p>
+            </a>
+            <a href="{{ url_for('hashing.hash_page') }}" class="quick-tool-card fade-in-up stagger-2">
+                <div class="quick-tool-icon green">🔢</div>
+                <h4>توليد الهاش</h4>
+                <p>MD5, SHA-256, SHA-512</p>
+            </a>
+            <a href="{{ url_for('signature.signature_page') }}" class="quick-tool-card fade-in-up stagger-3">
+                <div class="quick-tool-icon purple">✍️</div>
+                <h4>التوقيع الرقمي</h4>
+                <p>RSA-2048 + SHA-256</p>
+            </a>
+            <a href="{{ url_for('signature.attack_page') }}" class="quick-tool-card fade-in-up stagger-4">
+                <div class="quick-tool-icon red">⚠️</div>
+                <h4>محاكاة الهجمات</h4>
+                <p>Brute Force</p>
+            </a>
+            <a href="{{ url_for('signature.file_encrypt_page') }}" class="quick-tool-card fade-in-up stagger-5">
+                <div class="quick-tool-icon cyan">🔐</div>
+                <h4>تشفير الملفات</h4>
+                <p>صور + فيديو</p>
+            </a>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-section fade-in-up" style="margin-top: 8px;">
+            <div class="activity-header">
+                <h3>
+                    <span class="material-icons" style="color: var(--accent-purple);">history</span>
+                    آخر العمليات
+                </h3>
+            </div>
+
+            {% if activities %}
+            <ul class="activity-list">
+                {% for activity in activities %}
+                <li class="activity-item">
+                    <div class="activity-icon {{ activity.operation_type }}">
+                        <span class="material-icons">
+                            {% if activity.operation_type == 'encrypt' %}lock
+                            {% elif activity.operation_type == 'decrypt' %}lock_open
+                            {% elif activity.operation_type == 'hash' %}tag
+                            {% elif activity.operation_type == 'sign' %}draw
+                            {% elif activity.operation_type == 'verify' %}verified
+                            {% elif activity.operation_type == 'bruteforce' %}terminal
+                            {% elif activity.operation_type == 'file_encrypt' %}upload_file
+                            {% elif activity.operation_type == 'file_decrypt' %}download
+                            {% else %}code{% endif %}
+                        </span>
+                    </div>
+                    <div class="activity-info">
+                        <h4>
+                            {% if activity.operation_type == 'encrypt' %}تشفير نص
+                            {% elif activity.operation_type == 'decrypt' %}فك تشفير
+                            {% elif activity.operation_type == 'hash' %}توليد هاش
+                            {% elif activity.operation_type == 'sign' %}إنشاء توقيع
+                            {% elif activity.operation_type == 'verify' %}تحقق من توقيع
+                            {% elif activity.operation_type == 'bruteforce' %}هجوم Brute Force
+                            {% elif activity.operation_type == 'file_encrypt' %}تشفير ملف
+                            {% elif activity.operation_type == 'file_decrypt' %}فك تشفير ملف
+                            {% else %}{{ activity.operation_type }}{% endif %}
+                        </h4>
+                        <p>{{ activity.operation_detail or '' }} {% if activity.input_preview %} — {{ activity.input_preview[:50] }}{% if activity.input_preview|length > 50 %}...{% endif %}{% endif %}</p>
+                    </div>
+                    <span class="activity-time">{{ activity.created_at }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <div class="activity-empty">
+                <span class="material-icons">inbox</span>
+                <p>لم تقم بأي عملية بعد. ابدأ باستخدام الأدوات!</p>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

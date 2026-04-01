@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل الدخول{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card fade-in-up">
+        <div class="auth-icon">
+            <span class="material-icons">lock_open</span>
+        </div>
+        <h2>تسجيل الدخول</h2>
+        <p class="auth-subtitle">مرحباً بعودتك! أدخل بياناتك للوصول إلى المنصة</p>
+
+        <div id="auth-messages">
+            {% if error %}
+            <div class="error-msg"><span class="material-icons">error_outline</span>{{ error }}</div>
+            {% endif %}
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.login') }}" onsubmit="submitLogin(event)">
+            <div class="input-group">
+                <label for="username">اسم المستخدم</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" placeholder="أدخل اسم المستخدم"
+                        required autocomplete="username">
+                    <span class="material-icons">person</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">كلمة المرور</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور"
+                        required autocomplete="current-password">
+                    <span class="material-icons">lock</span>
+                    <button type="button" class="toggle-password btn-icon" onclick="togglePasswordVisibility('password', this.querySelector('.material-icons'))">
+                        <span class="material-icons">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="remember-row">
+                <label class="remember-check">
+                    <input type="checkbox" id="remember" name="remember">
+                    تذكرني
+                </label>
+                <a href="#" class="forgot-link">نسيت كلمة المرور؟</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <span class="material-icons">login</span>
+                تسجيل الدخول
+            </button>
+        </form>
+
+        <div class="auth-link">
+            ليس لديك حساب؟ <a href="{{ url_for('auth.register') }}">إنشاء حساب جديد</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

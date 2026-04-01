@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}محاكاة الهجمات{% endblock %}
+
+{% block content %}
+<div class="tool-page fade-in-up">
+    <a href="{{ url_for('dashboard.dashboard_page') }}" class="back-link">← العودة للوحة التحكم</a>
+    <div class="tool-header">
+        <h1>⚠️ محاكاة الهجمات</h1>
+        <p>اكتشف كيف تعمل هجمات القوة الغاشمة (Brute Force) بشكل آمن وتعليمي</p>
+    </div>
+
+    <div class="info-box">
+        <div class="info-title">💡 ما هو هجوم القوة الغاشمة (Brute Force)؟</div>
+        <p>
+            هجوم القوة الغاشمة يحاول تخمين كلمة المرور من خلال تجربة جميع الاحتمالات الممكنة.
+            في هذا العرض، نستخدم <strong>قاموس كلمات شائعة</strong> لمحاولة كسر هاش MD5.
+        </p>
+    </div>
+
+    <div class="tool-card">
+        <h3>🧪 توليد هاش تجريبي (MD5)</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">
+            أدخل كلمة بسيطة وسنولد لك هاش MD5 الخاص بها لتجربة الهجوم عليها
+        </p>
+        <div class="form-group" style="display: flex; gap: 12px; align-items: flex-end;">
+            <div style="flex: 1;">
+                <label for="test-word">كلمة تجريبية</label>
+                <input type="text" id="test-word" class="form-input" placeholder="مثال: admin أو 123456">
+            </div>
+            <button class="btn btn-cyan btn-sm" onclick="generateTestHash()" style="margin-bottom: 0; height: 48px;">
+                ⚡ توليد الهاش
+            </button>
+        </div>
+    </div>
+
+    <div class="tool-card">
+        <h3>🔨 تنفيذ الهجوم</h3>
+        <div class="form-group">
+            <label for="attack-input">هاش MD5 المراد كسره</label>
+            <textarea id="attack-input" class="form-input"
+                style="min-height: 80px; font-family: 'Fira Code', monospace; direction: ltr; text-align: left;"
+                placeholder="أدخل هاش MD5 هنا... مثال: 21232f297a57a5a743894a0e4a801fc3"></textarea>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-red" onclick="bruteForce()">🔨 تنفيذ هجوم Brute Force</button>
+        </div>
+
+        <div id="progress-bar" class="progress-bar" style="display: none;">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="attack-result" class="result-box">
+            <div class="result-label">نتيجة الهجوم:</div>
+            <div id="attack-result-value" class="result-value" style="white-space: pre-line; font-family: 'Cairo', sans-serif; direction: rtl; text-align: right;"></div>
+            <div class="result-meta">
+                <div class="result-meta-item">عدد المحاولات: <span id="attack-attempts">-</span></div>
+                <div class="result-meta-item">الوقت المستغرق: <span id="attack-time">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 24px; border-color: rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.05);">
+        <div class="info-title" style="color: var(--accent-red);">⚠️ تنبيه تعليمي</div>
+        <p>
+            هذه الأداة <strong>تعليمية فقط</strong> وتعمل على نطاق محدود.
+            <strong>الدرس المستفاد:</strong> استخدم دائماً كلمات مرور طويلة ومعقدة!
+        </p>
+    </div>
+</div>
+{% endblock %}

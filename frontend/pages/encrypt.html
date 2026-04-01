@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}التشفير وفك التشفير{% endblock %}
+
+{% block content %}
+<div class="tool-page fade-in-up">
+    <a href="{{ url_for('dashboard.dashboard_page') }}" class="back-link">← العودة للوحة التحكم</a>
+    <div class="tool-header">
+        <h1>🔑 التشفير وفك التشفير</h1>
+        <p>تعلّم كيفية تشفير النصوص وفك تشفيرها باستخدام خوارزمية AES-256-CBC</p>
+    </div>
+
+    <div class="info-box">
+        <div class="info-title">💡 ما هو التشفير المتماثل (AES)؟</div>
+        <p>
+            التشفير المتماثل يستخدم <strong>مفتاحاً واحداً</strong> لتشفير البيانات وفك تشفيرها.
+            خوارزمية AES (معيار التشفير المتقدم) هي من أقوى خوارزميات التشفير، وتُستخدم في حماية البيانات حول العالم.
+            في هذا العرض نستخدم AES-256 بوضع CBC لتشفير النصوص.
+        </p>
+    </div>
+
+    <div class="tool-card">
+        <h3>📝 أدخل النص</h3>
+        <div class="form-group" style="position: relative;">
+            <label for="encrypt-input" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>النص (للتشفير أو النص المشفر لفك التشفير)</span>
+                <div>
+                    <button class="btn-icon" style="display: inline-flex; padding: 4px;" onclick="tryExample('encrypt-input', 'استمتع بتعلم التشفير!')" title="جرب مثالاً">
+                        <span class="material-icons" style="font-size: 16px;">lightbulb</span>
+                    </button>
+                    <button class="btn-icon" style="display: inline-flex; padding: 4px;" onclick="clearInputs(['encrypt-input'], ['encrypt-result'])" title="مسح">
+                        <span class="material-icons" style="font-size: 16px;">delete</span>
+                    </button>
+                </div>
+            </label>
+            <textarea id="encrypt-input" class="form-input" placeholder="اكتب النص هنا... مثال: مرحباً بالعالم"></textarea>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="encryptText()">🔒 تشفير النص</button>
+            <button class="btn btn-cyan" onclick="decryptText()">🔓 فك التشفير</button>
+        </div>
+
+        <div id="encrypt-result" class="result-box">
+            <button class="copy-btn" onclick="copyToClipboard(document.getElementById('result-value').textContent)">📋 نسخ</button>
+            <div class="result-label">النتيجة:</div>
+            <div id="result-value" class="result-value"></div>
+            <div class="result-meta">
+                <div class="result-meta-item">الخوارزمية: <span id="result-algo">-</span></div>
+                <div class="result-meta-item">حجم المفتاح: <span id="result-keysize">-</span></div>
+                <div class="result-meta-item">الوضع: <span id="result-mode">-</span></div>
+            </div>
+        </div>
+
+        <div id="encrypt-explanation" class="info-box morph-text" style="display: none; margin-top: 16px; border-color: rgba(34, 197, 94, 0.2); background: rgba(34, 197, 94, 0.05);">
+            <div class="info-title" style="color: var(--accent-green);"><span class="material-icons">school</span> ماذا يحدث الآن؟</div>
+            <ul style="list-style: none; padding-right: 12px; margin-top: 10px;">
+                <li style="margin-bottom: 8px;"><strong style="color: var(--accent-blue);">1. النص المدخل:</strong> تحويل النص إلى بايتات (Bytes).</li>
+                <li style="margin-bottom: 8px;"><strong style="color: var(--accent-blue);">2. الحشو (Padding):</strong> إضافة بايتات ليتناسب الحجم مع 16 بايت لكل كتلة.</li>
+                <li style="margin-bottom: 8px;"><strong style="color: var(--accent-blue);">3. التشفير (AES):</strong> التشفير باستخدام مفتاح 256 بت المعقد.</li>
+                <li><strong style="color: var(--accent-blue);">4. الترميز (Base64):</strong> تحويل النتيجة المشفرة لنص يمكن نسخه.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    const originalEncryptText = encryptText;
+    encryptText = async function() {
+        const resultVal = document.getElementById('result-value');
+        document.getElementById('encrypt-explanation').style.display = 'block';
+        if (resultVal) resultVal.classList.remove('typing-effect');
+        await originalEncryptText.apply(this, arguments);
+        if (resultVal && resultVal.textContent) resultVal.classList.add('typing-effect');
+    }
+
+    const originalDecryptText = decryptText;
+    decryptText = async function() {
+        const resultVal = document.getElementById('result-value');
+        document.getElementById('encrypt-explanation').style.display = 'none';
+        if (resultVal) resultVal.classList.remove('typing-effect');
+        await originalDecryptText.apply(this, arguments);
+        if (resultVal && resultVal.textContent) resultVal.classList.add('typing-effect');
+    }
+</script>
+{% endblock %}

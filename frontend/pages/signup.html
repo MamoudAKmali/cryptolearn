@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}إنشاء حساب{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card fade-in-up">
+        <div class="auth-icon" style="background: var(--gradient-purple);">
+            <span class="material-icons">person_add</span>
+        </div>
+        <h2>إنشاء حساب جديد</h2>
+        <p class="auth-subtitle">أنشئ حسابك وابدأ رحلة تعلم التشفير</p>
+
+        <div id="auth-messages">
+            {% if error %}
+            <div class="error-msg"><span class="material-icons">error_outline</span>{{ error }}</div>
+            {% endif %}
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.register') }}" onsubmit="submitRegister(event)">
+            <div class="input-group">
+                <label for="display_name">الاسم الكامل <span style="color: var(--text-muted); font-weight: 400;">(اختياري)</span></label>
+                <div class="input-wrapper">
+                    <input type="text" id="display_name" name="display_name" placeholder="اسمك الذي سيظهر في المنصة"
+                        autocomplete="name">
+                    <span class="material-icons">badge</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="username">اسم المستخدم <span style="color: var(--accent-red);">*</span></label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" placeholder="اختر اسم مستخدم فريد"
+                        required autocomplete="username" minlength="3">
+                    <span class="material-icons">person</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">البريد الإلكتروني <span style="color: var(--accent-red);">*</span></label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" placeholder="example@email.com"
+                        required autocomplete="email" dir="ltr" style="text-align: left;">
+                    <span class="material-icons">email</span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">كلمة المرور <span style="color: var(--accent-red);">*</span></label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password"
+                        placeholder="4 أحرف على الأقل" required minlength="4" autocomplete="new-password">
+                    <span class="material-icons">lock</span>
+                    <button type="button" class="toggle-password btn-icon" onclick="togglePasswordVisibility('password', this.querySelector('.material-icons'))">
+                        <span class="material-icons">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-purple" style="width:100%; justify-content:center; margin-top: 8px;">
+                <span class="material-icons">rocket_launch</span>
+                إنشاء الحساب
+            </button>
+        </form>
+
+        <div class="auth-link">
+            لديك حساب بالفعل؟ <a href="{{ url_for('auth.login') }}">تسجيل الدخول</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}

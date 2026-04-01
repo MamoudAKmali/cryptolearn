@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% block title %}تشفير الملفات{% endblock %}
+
+{% block content %}
+<div class="tool-page fade-in-up">
+    <a href="{{ url_for('dashboard.dashboard_page') }}" class="back-link">← العودة للوحة التحكم</a>
+    <div class="tool-header">
+        <h1>🔐 تشفير الصور والفيديو</h1>
+        <p>شفّر صورك ومقاطع الفيديو الخاصة بك باستخدام خوارزمية AES-256-CBC</p>
+    </div>
+
+    <div class="info-box">
+        <div class="info-title">💡 كيف يعمل تشفير الملفات؟</div>
+        <p>
+            يتم تحويل الملف إلى بيانات ثنائية ثم تشفيرها بالكامل باستخدام <strong>AES-256-CBC</strong>.
+            الملف المشفر يصبح غير قابل للقراءة بدون فك التشفير.
+        </p>
+    </div>
+
+    <!-- Encrypt Section -->
+    <div class="tool-card">
+        <h3>🔒 تشفير ملف</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+            اختر صورة أو مقطع فيديو لتشفيره. الأنواع المدعومة: PNG, JPG, GIF, BMP, WebP, MP4, AVI, MOV, MKV
+        </p>
+
+        <div id="encrypt-dropzone" class="dropzone" onclick="document.getElementById('encrypt-file-input').click();"
+            ondragover="event.preventDefault(); this.classList.add('dragover');"
+            ondragleave="this.classList.remove('dragover');"
+            ondrop="event.preventDefault(); this.classList.remove('dragover'); handleEncryptDrop(event);">
+            <div class="dropzone-icon">
+                <span class="material-icons" style="font-size: 48px; color: var(--accent-blue);">cloud_upload</span>
+            </div>
+            <div class="dropzone-text">اسحب الملف هنا أو اضغط للاختيار</div>
+            <div class="dropzone-hint">الحد الأقصى: 50MB</div>
+            <input type="file" id="encrypt-file-input" accept="image/*,video/*" style="display:none;" onchange="handleEncryptSelect(event)">
+        </div>
+
+        <div id="encrypt-file-preview" class="file-preview" style="display:none;">
+            <div class="file-preview-info">
+                <span class="material-icons" id="encrypt-file-icon">image</span>
+                <div>
+                    <div id="encrypt-file-name" class="file-name"></div>
+                    <div id="encrypt-file-size" class="file-size"></div>
+                </div>
+            </div>
+            <button class="btn btn-sm" style="background: rgba(239,68,68,0.15); color: var(--accent-red); border: none;" onclick="clearEncryptFile()">
+                <span class="material-icons" style="font-size: 18px;">close</span> إزالة
+            </button>
+        </div>
+
+        <div id="encrypt-image-preview" style="display:none; margin-top: 16px; text-align: center;">
+            <img id="encrypt-preview-img" src="" style="max-width: 100%; max-height: 300px; border-radius: 12px; border: 1px solid var(--border-card);">
+        </div>
+
+        <div class="btn-group" style="margin-top: 20px;">
+            <button class="btn btn-primary" id="encrypt-btn" onclick="encryptFile()" disabled>
+                <span class="material-icons" style="font-size: 20px;">lock</span> تشفير الملف
+            </button>
+        </div>
+
+        <div id="encrypt-file-result" class="result-box">
+            <div class="result-label">نتيجة التشفير:</div>
+            <div id="encrypt-file-result-value" class="result-value" style="font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; color: var(--accent-green);"></div>
+            <div class="result-meta">
+                <div class="result-meta-item">الخوارزمية: <span id="enc-algo">AES-256-CBC</span></div>
+                <div class="result-meta-item">الحجم الأصلي: <span id="enc-orig-size">-</span></div>
+                <div class="result-meta-item">حجم المشفر: <span id="enc-new-size">-</span></div>
+            </div>
+            <div style="margin-top: 16px;">
+                <a id="encrypt-download-link" href="#" class="btn btn-green btn-sm" style="display:none;">
+                    <span class="material-icons" style="font-size: 18px;">download</span> تحميل الملف المشفر
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Decrypt Section -->
+    <div class="tool-card" style="margin-top: 32px;">
+        <h3>🔓 فك تشفير ملف</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+            اختر ملف مشفر (بامتداد .enc) لفك تشفيره
+        </p>
+
+        <div id="decrypt-dropzone" class="dropzone" onclick="document.getElementById('decrypt-file-input').click();"
+            ondragover="event.preventDefault(); this.classList.add('dragover');"
+            ondragleave="this.classList.remove('dragover');"
+            ondrop="event.preventDefault(); this.classList.remove('dragover'); handleDecryptDrop(event);">
+            <div class="dropzone-icon">
+                <span class="material-icons" style="font-size: 48px; color: var(--accent-green);">lock_open</span>
+            </div>
+            <div class="dropzone-text">اسحب ملف .enc المشفر هنا أو اضغط للاختيار</div>
+            <div class="dropzone-hint">ملفات .enc فقط</div>
+            <input type="file" id="decrypt-file-input" accept=".enc" style="display:none;" onchange="handleDecryptSelect(event)">
+        </div>
+
+        <div id="decrypt-file-preview" class="file-preview" style="display:none;">
+            <div class="file-preview-info">
+                <span class="material-icons" style="color: var(--accent-green);">enhanced_encryption</span>
+                <div>
+                    <div id="decrypt-file-name" class="file-name"></div>
+                    <div id="decrypt-file-size" class="file-size"></div>
+                </div>
+            </div>
+            <button class="btn btn-sm" style="background: rgba(239,68,68,0.15); color: var(--accent-red); border: none;" onclick="clearDecryptFile()">
+                <span class="material-icons" style="font-size: 18px;">close</span> إزالة
+            </button>
+        </div>
+
+        <div class="btn-group" style="margin-top: 20px;">
+            <button class="btn btn-cyan" id="decrypt-btn" onclick="decryptFile()" disabled>
+                <span class="material-icons" style="font-size: 20px;">lock_open</span> فك تشفير الملف
+            </button>
+        </div>
+
+        <div id="decrypt-file-result" class="result-box">
+            <div class="result-label">نتيجة فك التشفير:</div>
+            <div id="decrypt-file-result-value" class="result-value" style="font-family: 'Cairo', sans-serif; direction: rtl; text-align: right; color: var(--accent-green);"></div>
+            <div class="result-meta">
+                <div class="result-meta-item">الملف الأصلي: <span id="dec-orig-name">-</span></div>
+                <div class="result-meta-item">الحجم: <span id="dec-size">-</span></div>
+            </div>
+            <div style="margin-top: 16px;">
+                <a id="decrypt-download-link" href="#" class="btn btn-green btn-sm" style="display:none;">
+                    <span class="material-icons" style="font-size: 18px;">download</span> تحميل الملف الأصلي
+                </a>
+            </div>
+            <div id="decrypted-preview" style="display:none; margin-top: 16px; text-align: center;">
+                <div class="result-label">معاينة الملف بعد فك التشفير:</div>
+                <img id="decrypted-preview-img" src="" style="max-width: 100%; max-height: 300px; border-radius: 12px; border: 1px solid var(--border-card); margin-top: 8px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box" style="margin-top: 24px; border-color: rgba(245,158,11,0.2); background: rgba(245,158,11,0.05);">
+        <div class="info-title" style="color: #f59e0b;">⚠️ ملاحظة مهمة</div>
+        <p>
+            <strong>احتفظ بالملف المشفر (.enc) في مكان آمن.</strong> لا يمكن فك تشفير الملف إلا من خلال هذه المنصة بنفس المفتاح.
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let encryptSelectedFile = null;
+    let decryptSelectedFile = null;
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function getFileIcon(filename) {
+        const ext = filename.split('.').pop().toLowerCase();
+        if (['mp4', 'avi', 'mov', 'mkv', 'wmv', 'flv'].includes(ext)) return 'videocam';
+        if (['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'].includes(ext)) return 'image';
+        return 'insert_drive_file';
+    }
+
+    function isImageFile(filename) {
+        const ext = filename.split('.').pop().toLowerCase();
+        return ['png', 'jpg', 'jpeg', 'gif', 'bmp', 'webp'].includes(ext);
+    }
+
+    function handleEncryptDrop(event) { const files = event.dataTransfer.files; if (files.length > 0) setEncryptFile(files[0]); }
+    function handleEncryptSelect(event) { const files = event.target.files; if (files.length > 0) setEncryptFile(files[0]); }
+
+    function setEncryptFile(file) {
+        encryptSelectedFile = file;
+        document.getElementById('encrypt-file-preview').style.display = 'flex';
+        document.getElementById('encrypt-file-name').textContent = file.name;
+        document.getElementById('encrypt-file-size').textContent = formatFileSize(file.size);
+        document.getElementById('encrypt-file-icon').textContent = getFileIcon(file.name);
+        document.getElementById('encrypt-btn').disabled = false;
+        document.getElementById('encrypt-dropzone').style.display = 'none';
+        if (isImageFile(file.name)) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('encrypt-preview-img').src = e.target.result;
+                document.getElementById('encrypt-image-preview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            document.getElementById('encrypt-image-preview').style.display = 'none';
+        }
+    }
+
+    function clearEncryptFile() {
+        encryptSelectedFile = null;
+        document.getElementById('encrypt-file-preview').style.display = 'none';
+        document.getElementById('encrypt-image-preview').style.display = 'none';
+        document.getElementById('encrypt-btn').disabled = true;
+        document.getElementById('encrypt-dropzone').style.display = 'block';
+        document.getElementById('encrypt-file-input').value = '';
+        hideResult('encrypt-file-result');
+    }
+
+    async function encryptFile() {
+        if (!encryptSelectedFile) return;
+        const btn = document.getElementById('encrypt-btn');
+        btn.innerHTML = '<span class="spinner"></span> جاري التشفير...';
+        btn.disabled = true;
+        const formData = new FormData();
+        formData.append('file', encryptSelectedFile);
+        try {
+            const response = await fetch('/encrypt-file', { method: 'POST', body: formData });
+            const data = await response.json();
+            btn.innerHTML = '<span class="material-icons" style="font-size: 20px;">lock</span> تشفير الملف';
+            btn.disabled = false;
+            if (data.error) {
+                document.getElementById('encrypt-file-result-value').textContent = '❌ ' + data.error;
+                showResult('encrypt-file-result', '', true);
+            } else {
+                document.getElementById('encrypt-file-result-value').textContent = '✅ تم تشفير الملف بنجاح!';
+                document.getElementById('enc-orig-size').textContent = formatFileSize(data.original_size);
+                document.getElementById('enc-new-size').textContent = formatFileSize(data.encrypted_size);
+                const downloadLink = document.getElementById('encrypt-download-link');
+                downloadLink.href = data.download_url;
+                downloadLink.style.display = 'inline-flex';
+                showResult('encrypt-file-result', '', false, true);
+            }
+        } catch (error) {
+            btn.innerHTML = '<span class="material-icons" style="font-size: 20px;">lock</span> تشفير الملف';
+            btn.disabled = false;
+            document.getElementById('encrypt-file-result-value').textContent = '❌ حدث خطأ في الاتصال';
+            showResult('encrypt-file-result', '', true);
+        }
+    }
+
+    function handleDecryptDrop(event) { const files = event.dataTransfer.files; if (files.length > 0) setDecryptFile(files[0]); }
+    function handleDecryptSelect(event) { const files = event.target.files; if (files.length > 0) setDecryptFile(files[0]); }
+
+    function setDecryptFile(file) {
+        decryptSelectedFile = file;
+        document.getElementById('decrypt-file-preview').style.display = 'flex';
+        document.getElementById('decrypt-file-name').textContent = file.name;
+        document.getElementById('decrypt-file-size').textContent = formatFileSize(file.size);
+        document.getElementById('decrypt-btn').disabled = false;
+        document.getElementById('decrypt-dropzone').style.display = 'none';
+    }
+
+    function clearDecryptFile() {
+        decryptSelectedFile = null;
+        document.getElementById('decrypt-file-preview').style.display = 'none';
+        document.getElementById('decrypt-btn').disabled = true;
+        document.getElementById('decrypt-dropzone').style.display = 'block';
+        document.getElementById('decrypt-file-input').value = '';
+        document.getElementById('decrypted-preview').style.display = 'none';
+        hideResult('decrypt-file-result');
+    }
+
+    async function decryptFile() {
+        if (!decryptSelectedFile) return;
+        const btn = document.getElementById('decrypt-btn');
+        btn.innerHTML = '<span class="spinner"></span> جاري فك التشفير...';
+        btn.disabled = true;
+        const formData = new FormData();
+        formData.append('file', decryptSelectedFile);
+        try {
+            const response = await fetch('/decrypt-file', { method: 'POST', body: formData });
+            const data = await response.json();
+            btn.innerHTML = '<span class="material-icons" style="font-size: 20px;">lock_open</span> فك تشفير الملف';
+            btn.disabled = false;
+            if (data.error) {
+                document.getElementById('decrypt-file-result-value').textContent = '❌ ' + data.error;
+                showResult('decrypt-file-result', '', true);
+            } else {
+                document.getElementById('decrypt-file-result-value').textContent = '✅ تم فك تشفير الملف بنجاح!';
+                document.getElementById('dec-orig-name').textContent = data.original_name;
+                document.getElementById('dec-size').textContent = formatFileSize(data.decrypted_size);
+                const downloadLink = document.getElementById('decrypt-download-link');
+                downloadLink.href = data.download_url;
+                downloadLink.style.display = 'inline-flex';
+                if (isImageFile(data.original_name)) {
+                    document.getElementById('decrypted-preview-img').src = data.download_url;
+                    document.getElementById('decrypted-preview').style.display = 'block';
+                }
+                showResult('decrypt-file-result', '', false, true);
+            }
+        } catch (error) {
+            btn.innerHTML = '<span class="material-icons" style="font-size: 20px;">lock_open</span> فك تشفير الملف';
+            btn.disabled = false;
+            document.getElementById('decrypt-file-result-value').textContent = '❌ حدث خطأ في الاتصال';
+            showResult('decrypt-file-result', '', true);
+        }
+    }
+</script>
+{% endblock %}
