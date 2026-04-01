@@ -64,142 +64,197 @@
 
     <!-- Main Content -->
     <main class="dashboard-main">
-        <!-- Welcome -->
-        <div class="dashboard-welcome fade-in-up" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 138, 0.7) 100%), url('{{ url_for('static', filename='img/hero.png') }}') no-repeat left center / cover; border-radius: 20px; padding: 40px; color: white; margin-bottom: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-            <div style="position: relative; z-index: 2;">
-                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 6px 16px; border-radius: 50px; font-weight: 700; margin-bottom: 12px; backdrop-filter: blur(10px);">
-                    <span class="material-icons" style="font-size: 18px; color: var(--accent-cyan);">workspace_premium</span>
-                    بيئة التعلم التفاعلية
+        <!-- Ultra Premium Welcome -->
+        <div class="dashboard-welcome fade-in-up" style="background: var(--gradient-hero); border-radius: 24px; padding: 48px; color: white; margin-bottom: 32px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
+            <div style="position: absolute; right: -50px; top: -50px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%); border-radius: 50%; filter: blur(30px); pointer-events: none;"></div>
+            <div style="position: absolute; left: 10%; bottom: -100px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%); border-radius: 50%; filter: blur(30px); pointer-events: none;"></div>
+            
+            <div style="position: relative; z-index: 2; max-width: 60%;">
+                <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); padding: 8px 20px; border-radius: 50px; font-weight: 700; margin-bottom: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                    <span class="material-icons" style="font-size: 20px; color: var(--accent-cyan);">admin_panel_settings</span>
+                    مركز قيادة التشفير النشط
                 </div>
-                <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 8px; color: white;">مرحباً بك في مركز <span style="color: var(--accent-cyan);">التعليم</span>، {{ username }} <span class="wave">👋</span></h1>
-                <p style="font-size: 1.1rem; color: rgba(255,255,255,0.8); max-width: 600px;">تتبع تقدمك، جرب أدوات التشفير، وتعلم كيفية حماية البيانات الحساسة من خلال محاكاة واقعية لهجمات القوة الغاشمة وتشفير الملفات.</p>
+                <h1 style="font-size: 2.8rem; font-weight: 900; margin-bottom: 12px; color: white; line-height: 1.2;">مرحباً بك، <span style="background: linear-gradient(135deg, #06b6d4, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">{{ username }}</span> <span class="wave">👋</span></h1>
+                <p style="font-size: 1.15rem; color: rgba(255,255,255,0.7); max-width: 500px; line-height: 1.8;">هذه لوحة التحكم الخاصة بك. يمكنك مراقبة إحصائياتك، الوصول السريع لأدوات الحماية المتقدمة، وتتبع آخر عملياتك الأمنية والمختبرية بسهولة وسرعة.</p>
             </div>
-            <div style="position: absolute; left: -40px; top: -40px; width: 250px; height: 250px; background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%); border-radius: 50%; filter: blur(20px);"></div>
-        </div>
-
-        <!-- Stats -->
-        <div class="stats-grid">
-            <div class="stat-card blue fade-in-up stagger-1">
-                <div class="stat-card-header">
-                    <span class="stat-card-label">إجمالي العمليات</span>
-                    <span class="material-icons">analytics</span>
+            
+            <div style="position: relative; z-index: 2; display: flex; gap: 20px; align-items: center;">
+                <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 24px; border-radius: 20px; text-align: center; backdrop-filter: blur(10px);">
+                    <span class="material-icons" style="font-size: 36px; color: var(--accent-green); margin-bottom: 8px;">verified_user</span>
+                    <h3 style="font-size: 1rem; color: rgba(255,255,255,0.8); margin-bottom: 4px;">حالة الاتصال</h3>
+                    <div style="color: var(--accent-green); font-weight: 800; font-size: 1.2rem;">مؤمن ومشفر</div>
                 </div>
-                <div class="stat-card-value" data-count="{{ stats.total }}">0</div>
-                <div class="stat-card-sub">عملية منذ التسجيل</div>
-            </div>
-
-            <div class="stat-card green fade-in-up stagger-2">
-                <div class="stat-card-header">
-                    <span class="stat-card-label">التشفير</span>
-                    <span class="material-icons">lock</span>
-                </div>
-                <div class="stat-card-value" data-count="{{ stats.encrypt + stats.decrypt }}">0</div>
-                <div class="stat-card-sub">تشفير + فك تشفير</div>
-            </div>
-
-            <div class="stat-card purple fade-in-up stagger-3">
-                <div class="stat-card-header">
-                    <span class="stat-card-label">الهاش والتوقيع</span>
-                    <span class="material-icons">tag</span>
-                </div>
-                <div class="stat-card-value" data-count="{{ stats.hash + stats.sign + stats.verify }}">0</div>
-                <div class="stat-card-sub">هاش + توقيع + تحقق</div>
-            </div>
-
-            <div class="stat-card cyan fade-in-up stagger-4">
-                <div class="stat-card-header">
-                    <span class="stat-card-label">تشفير الملفات</span>
-                    <span class="material-icons">folder_special</span>
-                </div>
-                <div class="stat-card-value" data-count="{{ stats.file_encrypt + stats.file_decrypt }}">0</div>
-                <div class="stat-card-sub">ملف مشفر + مفكوك</div>
             </div>
         </div>
 
-        <!-- Quick Tools -->
-        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-            <span class="material-icons" style="color: var(--accent-blue);">bolt</span>
-            أدوات سريعة
-        </h3>
-        <div class="quick-tools-grid">
-            <a href="{{ url_for('encryption.encrypt_page') }}" class="quick-tool-card fade-in-up stagger-1">
-                <div class="quick-tool-icon blue">🔑</div>
-                <h4>التشفير وفك التشفير</h4>
-                <p>AES-256-CBC</p>
-            </a>
-            <a href="{{ url_for('hashing.hash_page') }}" class="quick-tool-card fade-in-up stagger-2">
-                <div class="quick-tool-icon green">🔢</div>
-                <h4>توليد الهاش</h4>
-                <p>MD5, SHA-256, SHA-512</p>
-            </a>
-            <a href="{{ url_for('signature.signature_page') }}" class="quick-tool-card fade-in-up stagger-3">
-                <div class="quick-tool-icon purple">✍️</div>
-                <h4>التوقيع الرقمي</h4>
-                <p>RSA-2048 + SHA-256</p>
-            </a>
-            <a href="{{ url_for('signature.attack_page') }}" class="quick-tool-card fade-in-up stagger-4">
-                <div class="quick-tool-icon red">⚠️</div>
-                <h4>محاكاة الهجمات</h4>
-                <p>Brute Force</p>
-            </a>
-            <a href="{{ url_for('signature.file_encrypt_page') }}" class="quick-tool-card fade-in-up stagger-5">
-                <div class="quick-tool-icon cyan">🔐</div>
-                <h4>تشفير الملفات</h4>
-                <p>صور + فيديو</p>
-            </a>
+        <!-- Premium Stats HUD -->
+        <div class="stats-grid" style="gap: 24px; margin-bottom: 40px;">
+            <div class="stat-card fade-in-up stagger-1" style="background: var(--bg-card); border-top: 4px solid var(--accent-blue); padding: 28px; border-radius: 16px; box-shadow: var(--card-shadow); transition: transform 0.3s ease; position: relative; overflow: hidden;">
+                <div style="position: absolute; right: -20px; top: -20px; color: rgba(59, 130, 246, 0.05); font-size: 120px;" class="material-icons">analytics</div>
+                <div class="stat-card-header" style="position: relative; z-index: 2; margin-bottom: 16px;">
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--text-secondary);">إجمالي العمليات</span>
+                </div>
+                <div class="stat-card-value" style="font-size: 2.8rem; font-weight: 900; color: var(--accent-blue); line-height: 1;" data-count="{{ stats.total }}">{{ stats.total }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">إجمالي نشاطك منذ البدء</div>
+            </div>
+
+            <div class="stat-card fade-in-up stagger-2" style="background: var(--bg-card); border-top: 4px solid var(--accent-green); padding: 28px; border-radius: 16px; box-shadow: var(--card-shadow); transition: transform 0.3s ease; position: relative; overflow: hidden;">
+                <div style="position: absolute; right: -20px; top: -20px; color: rgba(34, 197, 94, 0.05); font-size: 120px;" class="material-icons">enhanced_encryption</div>
+                <div class="stat-card-header" style="position: relative; z-index: 2; margin-bottom: 16px;">
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--text-secondary);">التشفير</span>
+                </div>
+                <div class="stat-card-value" style="font-size: 2.8rem; font-weight: 900; color: var(--accent-green); line-height: 1;" data-count="{{ stats.encrypt + stats.decrypt }}">{{ stats.encrypt + stats.decrypt }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">تشفير + فك تشفير</div>
+            </div>
+
+            <div class="stat-card fade-in-up stagger-3" style="background: var(--bg-card); border-top: 4px solid var(--accent-purple); padding: 28px; border-radius: 16px; box-shadow: var(--card-shadow); transition: transform 0.3s ease; position: relative; overflow: hidden;">
+                <div style="position: absolute; right: -20px; top: -20px; color: rgba(139, 92, 246, 0.05); font-size: 120px;" class="material-icons">fingerprint</div>
+                <div class="stat-card-header" style="position: relative; z-index: 2; margin-bottom: 16px;">
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--text-secondary);">الهاش والتوقيع</span>
+                </div>
+                <div class="stat-card-value" style="font-size: 2.8rem; font-weight: 900; color: var(--accent-purple); line-height: 1;" data-count="{{ stats.hash + stats.sign + stats.verify }}">{{ stats.hash + stats.sign + stats.verify }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">هاش + توقيع + تحقق</div>
+            </div>
+
+            <div class="stat-card fade-in-up stagger-4" style="background: var(--bg-card); border-top: 4px solid var(--accent-cyan); padding: 28px; border-radius: 16px; box-shadow: var(--card-shadow); transition: transform 0.3s ease; position: relative; overflow: hidden;">
+                <div style="position: absolute; right: -20px; top: -20px; color: rgba(6, 182, 212, 0.05); font-size: 120px;" class="material-icons">folder_special</div>
+                <div class="stat-card-header" style="position: relative; z-index: 2; margin-bottom: 16px;">
+                    <span style="font-size: 1rem; font-weight: 700; color: var(--text-secondary);">تشفير الملفات</span>
+                </div>
+                <div class="stat-card-value" style="font-size: 2.8rem; font-weight: 900; color: var(--accent-cyan); line-height: 1;" data-count="{{ stats.file_encrypt + stats.file_decrypt }}">{{ stats.file_encrypt + stats.file_decrypt }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">صندوق الملفات السري</div>
+            </div>
         </div>
 
-        <!-- Recent Activity -->
-        <div class="activity-section fade-in-up" style="margin-top: 8px;">
-            <div class="activity-header">
-                <h3>
-                    <span class="material-icons" style="color: var(--accent-purple);">history</span>
-                    آخر العمليات
+        <div style="display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start;">
+            <!-- Premium Activity Timeline -->
+            <div class="activity-section fade-in-up" style="background: var(--bg-card); padding: 32px; border-radius: 20px; border: 1px solid var(--border-card); box-shadow: var(--card-shadow);">
+                <div class="activity-header" style="margin-bottom: 24px; border-bottom: 1px solid var(--border-card); padding-bottom: 16px;">
+                    <h3 style="font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 10px;">
+                        <span class="material-icons" style="font-size: 28px; color: var(--accent-purple);">history</span>
+                        سجل العمليات الآمن
+                    </h3>
+                </div>
+
+                {% if activities %}
+                <ul class="activity-list" style="display: flex; flex-direction: column; gap: 16px;">
+                    {% for activity in activities %}
+                    <li class="activity-item" style="display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 12px; background: var(--bg-body); transition: all 0.2s ease;">
+                        <div class="activity-icon {{ activity.operation_type }}" style="width: 48px; height: 48px; border-radius: 12px; display: flex; justify-content: center; align-items: center; background: rgba(59, 130, 246, 0.1); color: var(--accent-blue);">
+                            <span class="material-icons" style="font-size: 24px;">
+                                {% if activity.operation_type == 'encrypt' %}lock
+                                {% elif activity.operation_type == 'decrypt' %}lock_open
+                                {% elif activity.operation_type == 'hash' %}tag
+                                {% elif activity.operation_type == 'sign' %}draw
+                                {% elif activity.operation_type == 'verify' %}verified
+                                {% elif activity.operation_type == 'bruteforce' %}terminal
+                                {% elif activity.operation_type == 'file_encrypt' %}upload_file
+                                {% elif activity.operation_type == 'file_decrypt' %}download
+                                {% else %}code{% endif %}
+                            </span>
+                        </div>
+                        <div class="activity-info" style="flex: 1;">
+                            <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 4px;">
+                                {% if activity.operation_type == 'encrypt' %}تشفير نص
+                                {% elif activity.operation_type == 'decrypt' %}فك تشفير
+                                {% elif activity.operation_type == 'hash' %}توليد خوارزمية الهاش
+                                {% elif activity.operation_type == 'sign' %}إنشاء توقيع رقمي
+                                {% elif activity.operation_type == 'verify' %}تحقق من توقيع
+                                {% elif activity.operation_type == 'bruteforce' %}محاكاة هجوم Brute Force
+                                {% elif activity.operation_type == 'file_encrypt' %}تشفير ملف سري
+                                {% elif activity.operation_type == 'file_decrypt' %}فك تشفير ملف
+                                {% else %}{{ activity.operation_type }}{% endif %}
+                            </h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                {{ activity.operation_detail or '' }} 
+                                {% if activity.input_preview %} 
+                                    <span style="font-family: monospace; background: rgba(0,0,0,0.05); padding: 2px 6px; border-radius: 4px; color: var(--accent-cyan); font-size: 0.85rem;">{{ activity.input_preview[:40] }}{% if activity.input_preview|length > 40 %}...{% endif %}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); background: var(--bg-card); padding: 4px 10px; border-radius: 50px; border: 1px solid var(--border-card);">{{ activity.created_at.split(' ')[1][:5] if ' ' in activity.created_at else activity.created_at }}</span>
+                            <span style="font-size: 0.75rem; color: var(--text-muted);">{{ activity.created_at.split(' ')[0] if ' ' in activity.created_at else '' }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="activity-empty" style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <span class="material-icons" style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;">inbox</span>
+                    <p style="font-size: 1.1rem;">لم تقم بأي عملية بعد. ابدأ باستخدام الأدوات الذكية للتعلم!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Vertical Quick Tools -->
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <h3 style="font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                    <span class="material-icons" style="color: var(--accent-blue);">bolt</span>
+                    اختصارات سريعة
                 </h3>
-            </div>
-
-            {% if activities %}
-            <ul class="activity-list">
-                {% for activity in activities %}
-                <li class="activity-item">
-                    <div class="activity-icon {{ activity.operation_type }}">
-                        <span class="material-icons">
-                            {% if activity.operation_type == 'encrypt' %}lock
-                            {% elif activity.operation_type == 'decrypt' %}lock_open
-                            {% elif activity.operation_type == 'hash' %}tag
-                            {% elif activity.operation_type == 'sign' %}draw
-                            {% elif activity.operation_type == 'verify' %}verified
-                            {% elif activity.operation_type == 'bruteforce' %}terminal
-                            {% elif activity.operation_type == 'file_encrypt' %}upload_file
-                            {% elif activity.operation_type == 'file_decrypt' %}download
-                            {% else %}code{% endif %}
-                        </span>
+                
+                <a href="{{ url_for('encryption.encrypt_page') }}" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="hover-up">
+                    <div style="width: 44px; height: 44px; background: var(--gradient-blue); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;" class="material-icons">enhanced_encryption</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 2px;">تشفير قوي</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">استخدم خوارزمية AES-256</div>
                     </div>
-                    <div class="activity-info">
-                        <h4>
-                            {% if activity.operation_type == 'encrypt' %}تشفير نص
-                            {% elif activity.operation_type == 'decrypt' %}فك تشفير
-                            {% elif activity.operation_type == 'hash' %}توليد هاش
-                            {% elif activity.operation_type == 'sign' %}إنشاء توقيع
-                            {% elif activity.operation_type == 'verify' %}تحقق من توقيع
-                            {% elif activity.operation_type == 'bruteforce' %}هجوم Brute Force
-                            {% elif activity.operation_type == 'file_encrypt' %}تشفير ملف
-                            {% elif activity.operation_type == 'file_decrypt' %}فك تشفير ملف
-                            {% else %}{{ activity.operation_type }}{% endif %}
-                        </h4>
-                        <p>{{ activity.operation_detail or '' }} {% if activity.input_preview %} — {{ activity.input_preview[:50] }}{% if activity.input_preview|length > 50 %}...{% endif %}{% endif %}</p>
+                </a>
+                
+                <a href="{{ url_for('signature.file_encrypt_page') }}" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="hover-up">
+                    <div style="width: 44px; height: 44px; background: var(--gradient-cyan); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;" class="material-icons">photo_library</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 2px;">تأمين الملفات</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">تشفير الصور للمحمول</div>
                     </div>
-                    <span class="activity-time">{{ activity.created_at }}</span>
-                </li>
-                {% endfor %}
-            </ul>
-            {% else %}
-            <div class="activity-empty">
-                <span class="material-icons">inbox</span>
-                <p>لم تقم بأي عملية بعد. ابدأ باستخدام الأدوات!</p>
+                </a>
+                
+                <a href="{{ url_for('hashing.hash_page') }}" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="hover-up">
+                    <div style="width: 44px; height: 44px; background: var(--gradient-green); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;" class="material-icons">fingerprint</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 2px;">بصمة رقمية</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">مولد مسارات MD5 / SHA</div>
+                    </div>
+                </a>
+                
+                <a href="{{ url_for('signature.attack_page') }}" style="display: flex; align-items: center; gap: 16px; padding: 20px; background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(220, 38, 38, 0.02)); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 16px; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="hover-up">
+                    <div style="width: 44px; height: 44px; background: linear-gradient(135deg, #ef4444, #b91c1c); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;" class="material-icons">terminal</div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 2px; color: var(--accent-red);">محاكاة هجوم</div>
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">اختبر صلابة كلمة المرور</div>
+                    </div>
+                </a>
+                
             </div>
-            {% endif %}
         </div>
+        
+        <style>
+            .hover-up:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--card-shadow-hover);
+            }
+            .activity-item:hover {
+                background: var(--bg-card-hover) !important;
+                transform: translateX(-4px);
+            }
+            @media (max-width: 1024px) {
+                .dashboard-welcome { flex-direction: column; text-align: center; gap: 32px; padding: 32px 24px; }
+                .dashboard-welcome > div:nth-child(3) { max-width: 100%; }
+                .dashboard-welcome h1 { font-size: 2.2rem; }
+                .dashboard-welcome p { margin: 0 auto; }
+                .dashboard-welcome > div:last-child { width: 100%; justify-content: center; }
+                .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+                .dashboard-main > div:nth-of-type(3) { grid-template-columns: 1fr; }
+            }
+            @media (max-width: 768px) {
+                .stats-grid { gap: 16px; grid-template-columns: 1fr !important; }
+                .activity-section { padding: 20px !important; }
+                .activity-item { flex-direction: column; align-items: flex-start !important; text-align: right; }
+                .activity-item > div:last-child { flex-direction: row !important; align-items: center; width: 100%; justify-content: space-between; margin-top: 8px; }
+                .dashboard-welcome > div:last-child > div { width: 100%; }
+            }
+        </style>
     </main>
 </div>
 {% endblock %}
